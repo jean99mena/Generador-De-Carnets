@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de Carnets — Fútbol</title>
+
+  <!-- Tipografías: Oswald para títulos/etiquetas (look de carnet deportivo), Inter para texto -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="app-header">
+    <span class="app-header__tag">CLUB · CARNETS</span>
+    <h1 class="app-header__title">Generador de Carnets de Jugador</h1>
+  </header>
+
+  <main class="app-grid">
+
+    <!-- ===================== PANEL IZQUIERDO: FORMULARIO ===================== -->
+    <section class="panel form-panel" aria-label="Formulario de datos del jugador">
+      <h2 class="panel__title">Datos del jugador</h2>
+
+      <form id="carnetForm" autocomplete="off">
+
+        <div class="field">
+          <label for="fotoInput">Fotografía del jugador</label>
+          <div class="file-input">
+            <input type="file" id="fotoInput" accept="image/*" />
+            <span class="file-input__hint">JPG o PNG. Se recorta automáticamente al espacio de la foto.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="nombreInput">Nombre completo</label>
+          <input type="text" id="nombreInput" placeholder="Ej: Absalon Mena Monge" maxlength="60" />
+        </div>
+
+        <div class="field">
+          <label for="cedulaInput">Cédula</label>
+          <input type="text" id="cedulaInput" placeholder="Ej: 1-2345-6789" maxlength="30" />
+        </div>
+
+        <div class="field">
+          <label for="fechaInput">Fecha de nacimiento</label>
+          <input type="date" id="fechaInput" />
+        </div>
+
+        <div class="field">
+          <label for="categoriaInput">Categoría</label>
+          <input type="text" id="categoriaInput" placeholder="Ej: U-15" maxlength="20" />
+        </div>
+
+        <div class="field">
+          <label for="equipoInput">Equipo</label>
+          <input type="text" id="equipoInput" placeholder="Ej: Deportivo Mora" maxlength="40" />
+        </div>
+
+      </form>
+
+      <div class="actions">
+        <button type="button" id="btnGenerar" class="btn btn--primary">Generar carnet</button>
+        <button type="button" id="btnDescargar" class="btn btn--outline">Descargar carnet</button>
+        <button type="button" id="btnImprimir" class="btn btn--outline">Imprimir carnet</button>
+      </div>
+    </section>
+
+    <!-- ===================== PANEL DERECHO: VISTA PREVIA ===================== -->
+    <section class="panel preview-panel" aria-label="Vista previa del carnet">
+      <h2 class="panel__title">Vista previa</h2>
+
+      <div class="carnet-frame" id="carnetFrame">
+        <!-- Mensaje de error si plantilla.jpeg no carga -->
+        <div id="errorMensaje" class="error-mensaje" hidden></div>
+
+        <!-- Canvas donde se dibuja: plantilla + foto + datos, en ese orden -->
+        <canvas id="carnetCanvas"></canvas>
+      </div>
+
+      <p class="preview-hint">La vista previa se actualiza automáticamente al escribir.</p>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    Todo el procesamiento ocurre en tu navegador. Ninguna foto ni dato se envía a Internet.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
